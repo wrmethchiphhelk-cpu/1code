@@ -1,0 +1,13 @@
+{
+  "name": "baan-dee-living",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Baan Dee Living website and SQLite admin backend",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

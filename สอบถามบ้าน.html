@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="สอบถามข้อมูลบ้านและนัดหมายเข้าชมกับ Baan Dee Living">
+  <title>สอบถามข้อมูลบ้าน — Baan Dee Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="inquiry-page">
+  <a class="back-button" href="หน้าโฮม.html" aria-label="ย้อนกลับไปหน้าค้นหาบ้าน">← ย้อนกลับ</a>
+  <header class="welcome-header">
+    <a class="brand" href="หน้าโฮม.html" aria-label="กลับไปหน้าค้นหาบ้าน">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M5 19.5 20 7l15 12.5v15H23.5V24h-7v10.5H5v-15Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M27 12.8V7h5.5v10" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">baan dee<span>living</span></span>
+    </a>
+    <a class="text-link" href="หน้าโฮม.html#properties">กลับไปดูบ้าน <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main class="inquiry-main">
+    <section class="inquiry-card" aria-labelledby="inquiry-title">
+      <div class="inquiry-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> HOME INQUIRY</p>
+        <h1 id="inquiry-title">สอบถามข้อมูล<br><span class="accent-text">บ้านที่สนใจ</span></h1>
+        <p class="inquiry-intro">กรอกข้อมูลด้านล่างเพื่อสอบถามรายละเอียดหรือนัดหมายเข้าชมบ้าน ทีมงานจะติดต่อกลับตามช่องทางที่คุณระบุ</p>
+
+        <form class="inquiry-form" id="inquiry-form">
+        <label class="inquiry-field">
+          <span>บ้านที่สนใจ</span>
+          <select id="inquiry-property" name="property" required>
+            <option value="">เลือกบ้านที่สนใจ</option>
+            <option value="the-bloom">The Bloom สุขุมวิท</option>
+            <option value="the-courtyard">The Courtyard อารีย์</option>
+            <option value="haus-sathorn">Haus Sathorn</option>
+            <option value="villa-park">Villa Park พระโขนง</option>
+            <option value="green-avenue">Green Avenue อารีย์</option>
+            <option value="urban-home">Urban Home สุขุมวิท</option>
+            <option value="unspecified">ยังไม่ระบุ</option>
+          </select>
+        </label>
+        <label class="inquiry-field">
+          <span>ชื่อผู้ติดต่อ</span>
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label class="inquiry-field">
+          <span>เบอร์โทรศัพท์</span>
+          <input name="phone" type="tel" autocomplete="tel" minlength="9" required>
+        </label>
+        <label class="inquiry-field">
+          <span>อีเมล (ถ้ามี)</span>
+          <input name="email" type="email" autocomplete="email">
+        </label>
+        <label class="inquiry-field inquiry-field-full">
+          <span>รายละเอียดที่ต้องการสอบถาม</span>
+          <textarea name="message" rows="4" placeholder="เช่น ต้องการทราบรายละเอียดเพิ่มเติม หรือนัดเข้าชมบ้าน" required></textarea>
+        </label>
+        <button class="button button-dark inquiry-submit" type="submit">ส่งแบบสอบถาม <span aria-hidden="true">↗</span></button>
+        <p class="inquiry-note">ข้อมูลของคุณจะถูกบันทึกเพื่อให้ทีมงานติดต่อกลับ</p>
+        <p class="inquiry-status" id="inquiry-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="inquiry-visual" aria-hidden="true">
+        <img src="assets/contact-agent.png" alt="">
+      </div>
+    </section>
+  </main>
+  <script src="js/inquiry.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>จัดการเว็บไซต์ — Baan Dee Living</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <main class="admin-login" id="admin-login" hidden>
+    <a class="brand admin-login-brand" href="index.html" aria-label="Baan Dee Living">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M5 19.5 20 7l15 12.5v15H23.5V24h-7v10.5H5v-15Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M27 12.8V7h5.5v10" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-name">baan dee<span>living</span></span>
+    </a>
+    <form class="admin-login-card" id="login-form">
+      <p class="eyebrow"><span class="eyebrow-line"></span> ADMINISTRATION</p>
+      <h1>เข้าสู่ระบบ<br><span class="accent-text">จัดการเว็บไซต์</span></h1>
+      <label class="admin-field">
+        <span>ชื่อผู้ใช้</span>
+        <input name="username" type="text" autocomplete="username" required>
+      </label>
+      <label class="admin-field">
+        <span>รหัสผ่าน</span>
+        <input name="password" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="admin-message" id="login-message" role="alert"></p>
+      <button class="button button-dark admin-primary-button" type="submit">เข้าสู่ระบบ <span aria-hidden="true">↗</span></button>
+      <a class="admin-back-link" href="index.html">กลับไปหน้าเว็บไซต์</a>
+    </form>
+  </main>
+
+  <div class="admin-shell" id="admin-shell" hidden>
+    <aside class="admin-sidebar">
+      <a class="brand admin-brand" href="index.html" aria-label="Baan Dee Living หน้าเว็บไซต์">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M5 19.5 20 7l15 12.5v15H23.5V24h-7v10.5H5v-15Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M27 12.8V7h5.5v10" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-name">baan dee<span>living</span></span>
+      </a>
+      <p class="admin-sidebar-label">จัดการเว็บไซต์</p>
+      <nav class="admin-nav" aria-label="เมนูผู้ดูแล">
+        <button type="button" class="admin-nav-link is-active" data-admin-view="properties" aria-current="page"><span aria-hidden="true">⌂</span> รายการบ้าน</button>
+        <button type="button" class="admin-nav-link" data-admin-view="inquiries"><span aria-hidden="true">✉</span> แบบสอบถาม <span class="admin-nav-count" id="new-inquiry-count">0</span></button>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a href="หน้าโฮม.html" target="_blank" rel="noopener">เปิดหน้าเว็บไซต์ <span aria-hidden="true">↗</span></a>
+        <button class="admin-logout" id="logout-button" type="button">ออกจากระบบ</button>
+      </div>
+    </aside>
+
+    <section class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> ADMINISTRATION</p>
+          <h1 id="admin-heading">รายการบ้าน</h1>
+        </div>
+        <button class="button button-dark admin-add-button" id="add-property-button" type="button">เพิ่มประกาศ <span aria-hidden="true">＋</span></button>
+      </header>
+      <p class="admin-message admin-global-message" id="global-message" role="status" aria-live="polite"></p>
+
+      <section class="admin-view" id="properties-view" aria-labelledby="admin-heading">
+        <div class="admin-stats" aria-label="สรุปรายการบ้าน">
+          <article class="admin-stat"><span>ประกาศทั้งหมด</span><strong id="total-properties">0</strong></article>
+          <article class="admin-stat"><span>เผยแพร่</span><strong id="published-properties">0</strong></article>
+          <article class="admin-stat"><span>แบบร่าง</span><strong id="draft-properties">0</strong></article>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-heading">
+            <div><h2>ประกาศอสังหาริมทรัพย์</h2><p>รายการที่เผยแพร่จะแสดงบนหน้าเว็บไซต์</p></div>
+            <button class="admin-refresh-button" type="button" data-refresh="properties">รีเฟรช</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>รายการ</th><th>ทำเล / ประเภท</th><th>ราคา</th><th>สถานะ</th><th><span class="visually-hidden">การจัดการ</span></th></tr></thead>
+              <tbody id="properties-table"></tbody>
+            </table>
+            <p class="admin-empty" id="properties-empty" hidden>ยังไม่มีรายการบ้าน</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" id="inquiries-view" aria-labelledby="admin-heading" hidden>
+        <div class="admin-stats" aria-label="สรุปแบบสอบถาม">
+          <article class="admin-stat"><span>แบบสอบถามทั้งหมด</span><strong id="total-inquiries">0</strong></article>
+          <article class="admin-stat"><span>ใหม่</span><strong id="new-inquiries">0</strong></article>
+          <article class="admin-stat"><span>ปิดงานแล้ว</span><strong id="closed-inquiries">0</strong></article>
+        </div>
+        <div class="admin-panel">
+          <div class="admin-panel-heading">
+            <div><h2>แบบสอบถามจากลูกค้า</h2><p>เปลี่ยนสถานะเพื่อติดตามการติดต่อกลับ</p></div>
+            <button class="admin-refresh-button" type="button" data-refresh="inquiries">รีเฟรช</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table admin-inquiry-table">
+              <thead><tr><th>ผู้ติดต่อ</th><th>บ้านที่สนใจ</th><th>ข้อความ</th><th>สถานะ</th><th><span class="visually-hidden">การจัดการ</span></th></tr></thead>
+              <tbody id="inquiries-table"></tbody>
+            </table>
+            <p class="admin-empty" id="inquiries-empty" hidden>ยังไม่มีแบบสอบถาม</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <dialog class="admin-dialog" id="property-dialog" aria-labelledby="property-dialog-title">
+    <form class="admin-dialog-form" id="property-form">
+      <button class="admin-dialog-close" type="button" aria-label="ปิด">×</button>
+      <p class="eyebrow"><span class="eyebrow-line"></span> PROPERTY</p>
+      <h2 id="property-dialog-title">เพิ่มประกาศ</h2>
+      <input name="id" type="hidden">
+      <div class="admin-form-grid">
+        <label class="admin-field admin-field-wide"><span>ชื่อประกาศ</span><input name="name" maxlength="120" required></label>
+        <label class="admin-field"><span>ทำเล</span><input name="location" maxlength="80" required></label>
+        <label class="admin-field"><span>ประเภท</span>
+          <select name="type" required>
+            <option value="บ้านเดี่ยว">บ้านเดี่ยว</option><option value="บ้านสองชั้น">บ้านสองชั้น</option><option value="ทาวน์เฮาส์">ทาวน์เฮาส์</option><option value="คอนโด">คอนโด</option>
+          </select>
+        </label>
+        <label class="admin-field"><span>ราคา (ล้านบาท)</span><input name="price" type="number" min="0.01" step="0.01" required></label>
+        <label class="admin-field"><span>พื้นที่ (ตร.ม.)</span><input name="area" type="number" min="0.01" step="0.01" required></label>
+        <label class="admin-field"><span>ห้องนอน</span><input name="beds" type="number" min="0" step="1" required></label>
+        <label class="admin-field"><span>ห้องน้ำ</span><input name="baths" type="number" min="0" step="1" required></label>
+        <label class="admin-field admin-field-wide"><span>รายละเอียด / จุดเด่น</span><input name="detail" maxlength="160"></label>
+        <label class="admin-field admin-field-wide"><span>URL หรือพาธรูปภาพ</span><input name="image" maxlength="1000" placeholder="https://... หรือ /assets/..." required></label>
+        <label class="admin-field"><span>สถานะ</span>
+          <select name="status" required><option value="published">เผยแพร่</option><option value="draft">แบบร่าง</option><option value="sold">ขายแล้ว</option></select>
+        </label>
+      </div>
+      <p class="admin-message" id="property-form-message" role="alert"></p>
+      <div class="admin-dialog-actions">
+        <button class="button button-outline" type="button" data-close-dialog>ยกเลิก</button>
+        <button class="button button-dark" type="submit">บันทึกประกาศ <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </dialog>
+  <script src="js/admin.js"></script>
+</body>
+</html>
